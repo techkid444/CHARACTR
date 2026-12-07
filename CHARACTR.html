@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHARACTR. — Every name tells a story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efede6;--ink:#1b1d2a;--mut:#5d6070;--acc:#2433d6;--hl:#f0d84a;--line:#1b1d2a;--soft:#e4e1d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161d;--ink:#ecebe4;--mut:#a3a5b3;--acc:#94a3ff;--hl:#5e5311;--line:#ecebe4;--soft:#1e2029;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15161d;--ink:#ecebe4;--mut:#a3a5b3;--acc:#94a3ff;--hl:#5e5311;--line:#ecebe4;--soft:#1e2029;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Fraunces",Georgia,serif;font-optical-sizing:auto}
+.ui,button,input,select,textarea,label,nav{font-family:"Libre Franklin",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header.mast{border-bottom:3px double var(--line)}
+.mast .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:12px}
+.brand{font-weight:900;font-size:30px;letter-spacing:-.02em;text-decoration:none}.brand b{color:var(--acc)}
+nav{display:flex;gap:22px;font-size:15px}
+nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav a.on,nav a:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.page{display:none;padding:44px 0 70px}.page.on{display:block}
+h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(46px,9vw,112px)}h2{font-size:clamp(30px,4.5vw,50px)}h3{font-size:22px;letter-spacing:-.01em}
+.lede{font-size:21px;max-width:34em;color:var(--mut)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);border:0;padding:14px 26px;font:600 16px "Libre Franklin",sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--acc);color:var(--bg)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:46px;align-items:start}
+.hero h1 i{font-style:italic;font-weight:400}
+.spec{border:2px solid var(--line);padding:22px;background:var(--soft);animation:rise .8s .15s both}
+.spec small,.cap{font:italic 400 15px "Fraunces",serif;color:var(--mut)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--line);margin-top:64px}
+.trio div{padding:22px 22px 0 0}.trio div+div{padding-left:22px;border-left:1px solid var(--line)}
+.trio p{margin:.4em 0 0;color:var(--mut)}
+.eval{display:grid;grid-template-columns:340px minmax(0,1fr);gap:44px;margin-top:30px}
+form{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto;padding-right:6px;border-top:3px solid var(--line);padding-top:10px}
+form label{display:block;margin:13px 0 0;font-size:14px;font-weight:600}
+form label span{font-weight:400;color:var(--mut)}
+input,select,textarea{width:100%;margin-top:4px;padding:9px 10px;font-size:15px;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0}
+select option{background:var(--bg);color:var(--ink)}
+textarea{height:64px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .btn{margin-top:20px;width:100%}
+#out .empty{border:2px dashed var(--mut);padding:40px;color:var(--mut)}
+.rep{animation:rise .6s both}
+.score{display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap;border-bottom:3px double var(--line);padding-bottom:20px}
+.big{font-size:clamp(90px,16vw,170px);font-weight:900;line-height:.82;letter-spacing:-.05em;background:linear-gradient(transparent 62%,var(--hl) 62%);padding:0 6px}
+.big sup{font-size:.25em;font-weight:400;letter-spacing:0;vertical-align:baseline}
+.tag{font:600 13px "Libre Franklin",sans-serif;border:1.5px solid var(--ink);padding:3px 9px;display:inline-block}
+.cat{border-bottom:1px solid var(--line);padding:18px 0}
+.cat header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cat h3 small{font:italic 400 14px "Fraunces",serif;color:var(--mut);margin-left:8px}
+.n{font-size:34px;font-weight:900;letter-spacing:-.03em}
+.bar{height:6px;background:var(--soft);margin:8px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);transform-origin:left;animation:grow .9s .1s both}.bar i.lo{background:var(--acc)}
+.cat ul{margin:0;padding:0;list-style:none}.cat li{padding-left:22px;position:relative;margin:4px 0;font-size:16px}
+.cat li:before{content:attr(data-m);position:absolute;left:0;font-weight:700;color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips span{border:1.5px solid var(--line);padding:4px 10px;font:500 14px "Libre Franklin",sans-serif}
+.chips span.sel{background:var(--ink);color:var(--bg)}
+.sug{margin-top:34px;background:var(--soft);padding:22px;border-left:6px solid var(--acc)}
+.sug h4{margin:16px 0 4px;font-size:18px}.sug p{margin:4px 0}
+.note{font-size:14px;color:var(--mut);margin-top:26px}
+details{border-top:1px solid var(--line);padding:16px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:24px;font-weight:700;letter-spacing:-.015em;list-style:none;display:flex;gap:16px}
+summary::-webkit-details-marker{display:none}summary b{color:var(--acc);min-width:1.6em}
+details[open] summary{margin-bottom:10px}
+.tb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-left:calc(1.6em + 16px)}
+.tb h4{margin:0 0 4px;font:italic 400 15px "Fraunces",serif;color:var(--acc)}.tb p{margin:0}
+.prose{max-width:40em}.prose h3{margin-top:30px}
+code{background:var(--soft);padding:1px 5px;font-size:.9em}
+footer{border-top:3px double var(--line);padding:18px 0 30px;font-size:14px;color:var(--mut)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(max-width:860px){.hero,.eval,.trio,.tb{grid-template-columns:1fr}.trio div+div{border-left:0;padding-left:0}form{position:static;max-height:none;overflow:visible}.tb{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+<a class="brand" href="#home">CHARACTR<b>.</b></a>
+<nav aria-label="Main"><a href="#home" data-p="home">Home</a><a href="#evaluator" data-p="evaluator">Name evaluator</a><a href="#toolbox" data-p="toolbox">Writer’s toolbox</a><a href="#about" data-p="about">About</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="page" id="home">
+<div class="hero">
+<div>
+<h1>Every name tells a <i>story.</i></h1>
+<p class="lede">Type in a character’s name and a little about their story. CHARACTR. tells you what the name signals, where it helps, where it fights you, and what you could try instead. The final call stays yours.</p>
+<p><a class="btn" href="#evaluator">Evaluate a name</a></p>
+</div>
+<aside class="spec" id="specimen" aria-label="Example evaluation"></aside>
+</div>
+<div class="trio">
+<div><h3>It evaluates</h3><p>Seven scored categories, from memorability to first and last name chemistry, each with the reasoning shown.</p></div>
+<div><h3>It explains</h3><p>Every score comes with plain-language notes on what in the name caused it. No black box.</p></div>
+<div><h3>It teaches</h3><p>The Writer’s Toolbox covers sound, genre, culture, clichés and casting an entire book’s worth of names.</p></div>
+</div>
+</section>
+
+<section class="page" id="evaluator">
+<h2>Does this name work for your character?</h2>
+<p class="lede">Only the first name is required. The more you add, the more specific the read.</p>
+<div class="eval">
+<form id="f" autocomplete="off">
+<div class="row"><label>First name<input name="first" required maxlength="40" placeholder="Mira"></label>
+<label>Surname <span>(optional)</span><input name="last" maxlength="40" placeholder="Voss"></label></div>
+<div class="row"><label>Age <span>(optional)</span><input name="age" type="number" min="0" max="999"></label>
+<label>Role<select name="role"><option value="">Not set</option><option>Protagonist</option><option>Antagonist</option><option>Love interest</option><option>Mentor</option><option>Sidekick</option><option>Supporting</option></select></label></div>
+<label>Personality traits <span>(comma separated)</span><input name="traits" placeholder="guarded, sharp, loyal"></label>
+<label>Genre<select name="genre"><option value="fantasy">Fantasy</option><option value="romance">Romance</option><option value="thriller" selected>Thriller</option><option value="mystery">Mystery</option><option value="scifi">Sci-fi</option><option value="horror">Horror</option><option value="historical">Historical fiction</option><option value="contemporary">Contemporary fiction</option></select></label>
+<label>Setting and period<select name="setting"><option value="contemporary">Present day, real world</option><option value="historical">Historical, real world</option><option value="nearfuture">Near future</option><option value="farfuture">Far future or space</option><option value="secondary">Invented world</option></select></label>
+<label>Cultural or geographical background <span>(optional)</span><input name="background" placeholder="e.g. Lisbon, 1920s"></label>
+<label>Other names in your cast <span>(optional, comma separated)</span><input name="cast" placeholder="Mina, Victor, Dara"></label>
+<label>Anything else about the character <span>(optional)</span><textarea name="notes"></textarea></label>
+<button class="btn" type="submit">Evaluate this name</button>
+</form>
+<div id="out" aria-live="polite"><div class="empty"><h3>Your report appears here.</h3><p>Fill in a name and press Evaluate. You’ll get a score out of 100, category-by-category reasoning, a verdict and optional ideas for improvement.</p></div></div>
+</div>
+</section>
+
+<section class="page" id="toolbox">
+<h2>The Writer’s Toolbox</h2>
+<p class="lede">Ten practical lessons in naming characters. Each has the idea, an example and something to take away.</p>
+<div id="tips" style="margin-top:30px"></div>
+</section>
+
+<section class="page" id="about">
+<h2>About CHARACTR.</h2>
+<div class="prose">
+<p class="lede">CHARACTR. exists to make writers better at naming characters, not to hand down verdicts. It evaluates, explains, educates and suggests.</p>
+<h3>How the evaluation works</h3>
+<p>This version is a transparent, rule-based system. It is not AI. It measures things that can be measured from the text of the name (length, syllables, consonant clusters, hard and soft sounds, spelling ambiguity, collisions with other names in your cast) and compares them with commonly observed genre habits and the traits you enter. Every score is built from visible reasons listed beneath it. Age and extra notes are read for personality cues; the age is shown in your report.</p>
+<h3>What it cannot know</h3>
+<p>It does not know what a name means or where it comes from, and it will never claim to. The cultural and historical category only flags surface inconsistencies and tells you what to research. It carries a “limited confidence” label because it cannot verify a name against a culture or an era.</p>
+<h3>Judgments are subjective</h3>
+<p>Sound symbolism describes tendencies, not laws. A soft name on a ruthless character can be a brilliant choice. Treat a low score as a question to answer deliberately, and a high score as a sign that nothing obvious is in your way. Your creative decision beats the number every time.</p>
+<h3>Optional AI commentary</h3>
+<p>The site works fully without AI. To add written commentary from a language model, deploy a small server of your own that holds your API key and forwards requests, then set <code>CONFIG.aiEndpoint</code> in this file to its URL. The page sends the form data and the rule-based report as JSON, and expects <code>{"commentary":"..."}</code> back. The key must stay on your server, never in this file. AI commentary appears in its own clearly labelled block.</p>
+<h3>Roadmap</h3>
+<p>Stage 2 refines the algorithm. Stage 3 expands the toolbox. Stage 4 adds saved evaluations, name comparison and whole-cast analysis.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap">CHARACTR. — Every name tells a story. Rule-based analysis; scores are guidance, not truth.</div></footer>
+
+<script>
+/* ============ CONFIG ============ */
+const CONFIG={aiEndpoint:""}; // optional: URL of YOUR server that calls an AI API. Never put API keys here.
+
+/* ============ ENGINE (no DOM access; pure functions) ============ */
+const Engine=(()=>{
+const COMMON=new Set("james john mary emma sarah michael david jack anna emily olivia sophia lily tom sam ben mark jane lucy chris alex kate daniel matt peter paul sophie jessica jennifer robert william charlotte amy ella grace hannah laura rachel ryan adam luke noah liam jake mia chloe maria elizabeth anne henry george charles thomas joseph".split(" "));
+const CLICHE=new Set("elara aria luna lyra kael kaelen raven nova zephyr seraphina thalia blackwood ravenwood nightshade shadowbane stormborn blackthorn".split(" "));
+const SOFTW="gentle kind warm soft shy dreamy romantic tender caring quiet innocent loving graceful sweet naive patient calm timid".split(" ");
+const HARDW="fierce ruthless stern cold brutal tough blunt aggressive hardened fearless bold strong cruel gritty stubborn fiery sharp violent disciplined guarded".split(" ");
+const SURN="Ashby Calder Dunmore Everett Fenner Garrity Holloway Ingram Jessop Kemp Lowry Marlowe Nash Orme Pryce Rudd Sutter Vance Whitlock Yates Alder Brandt Corbin Dacey Hale Merrow Tolliver Pell".split(" ");
+const POOL="Mirabel Odile Linnea Noemi Isolde Lorna Maren Rowan Tobias Marian Neve Alma Olwen Vera Anselm Lucan Garrick Brecken Cade Kestrel Gideon Piers Quinn Bram Cormac Dax Jett Greta Britta Karsten Tarquin".split(" ");
+const L=s=>(s||"").toLowerCase().replace(/[^a-z]/g,"");
+const cl=n=>Math.max(0,Math.min(100,Math.round(n)));
+const syl=w=>{w=L(w);if(!w)return 0;const b=w.replace(/e$/,""),m=b.match(/[aeiouy]+/g);return Math.max(1,(m?m.length:1)+(b.match(/ia|io|eo|iu|ua|uo/g)||[]).length)};
+function feat(raw){const w=L(raw);let h=0,s=0;for(const c of w){if("kqtdgbpxzc".includes(c))h++;else if("aeiou".includes(c))s+=.5;else s++}
+ const v=(w.match(/[aeiou]/g)||[]).length,d=(w.match(/[ou]/g)||[]).length;
+ return{raw,w,len:w.length,syl:syl(w),h:h+s?h/(h+s):.4,apos:/['’]/.test(raw),digit:/\d/.test(raw),sf:/[xzkq]/.test(w),
+ endV:/[aeiouy]$/.test(w),common:COMMON.has(w),cliche:CLICHE.has(w),dark:d/Math.max(1,v),
+ modern:/(aiden|ayden|jayd|kayl|brayd|brey|zayn|kynn|ryl)/.test(w)}}
+const N=(m,t)=>({m,t}); // m: + strength, − concern, • note
+function pron(f){let s=92;const n=[];const w=f.w;
+ if(!/[aeiouy]/.test(w))return{s:30,n:[N("−","No vowels, so readers have nothing to build a sound from.")]};
+ const c4=(w.match(/[^aeiouy]{4,}/g)||[]),c3=(w.match(/[^aeiouy]{3}/g)||[]);
+ if(c4.length){s-=15*c4.length;n.push(N("−","Stacked consonants (“"+c4[0]+"”) are hard to say in one go."))}else if(c3.length&&!/sch|tch|str|spr/.test(w)){s-=5;n.push(N("•","A three-consonant run (“"+c3[0]+"”) slows the reader slightly."))}
+ if(f.syl>4){s-=12;n.push(N("−","Five or more syllables is long for a name readers will see hundreds of times."))}else if(f.len>9){s-=8;n.push(N("−","Length (" + f.len + " letters) makes it heavy on the page."))}
+ [["ough",12,"“ough” has too many pronunciations"],["gh",6,"“gh” can be silent, hard or an “f”"],["ph",3,"“ph” may read as “p-h” to some readers"],["ch",3,"“ch” could be read as “k”, “ch” or “sh”"],["ae",4,"“ae” has competing readings"],["ei",4,"“ei” can be “ay” or “eye”"],["ii",6,"a double “i” is hard to parse"]].forEach(([k,p,t])=>{if(w.includes(k)){s-=p;n.push(N("−","Spelling: "+t+"."))}});
+ if(/q(?!u)/.test(w)){s-=10;n.push(N("−","A “q” without “u” is unfamiliar to many readers."))}
+ if(/g[ei]/.test(w)){s-=3;n.push(N("•","“g” before e/i can be read hard or soft."))}
+ if(f.apos){s-=4;n.push(N("•","The apostrophe asks readers to guess where to pause."))}
+ if(s>=88)n.push(N("+","Easy to say, with an intuitive spelling. Most readers will land on the same sound."));
+ return{s:cl(s),n}}
+function mem(f,cast){let s=58;const n=[];
+ if(f.len>=4&&f.len<=7){s+=12;n.push(N("+","Four to seven letters is a comfortable size to recognise at a glance."))}else if(f.len>=11){s-=15;n.push(N("−","Very long names blur together when skimming."))}else if(f.len<=2){s-=8;n.push(N("−","Very short names are easily missed."))}
+ if(f.syl===2||f.syl===3){s+=f.syl===2?12:8;n.push(N("+",f.syl+" syllables is a well-balanced rhythm."))}else if(f.syl>=5){s-=14}
+ if(f.sf||/[jvw]/.test(f.w)){s+=5;n.push(N("+","It includes less common letters, which give it some visual edge."))}
+ if(f.common){s-=8;n.push(N("−","A very common name is easy to say but less distinctive."))}
+ let pen=0;const hits=[];
+ cast.forEach(o=>{const g=feat(o);if(!g.w)return;let p=0;
+  if(g.w===f.w)p=40;else{if(g.w[0]===f.w[0])p+=10;if(g.w[0]===f.w[0]&&g.syl===f.syl)p+=4;if(g.w.slice(-2)===f.w.slice(-2))p+=6}
+  if(p>=10)hits.push(o);pen+=p});
+ pen=Math.min(35,pen);s-=pen;
+ if(hits.length)n.push(N("−","May be confused with "+hits.join(", ")+": they share an initial, length or ending."));
+ else if(cast.length)n.push(N("+","No clash with the other names you listed."));
+ else n.push(N("•","No cast list given, so confusion with other characters is unchecked."));
+ return{s:cl(s),n}}
+function orig(f,l){let s=76;const n=[];
+ if(f.common){s-=22;n.push(N("−","This is among the very familiar given names; readers will have strong, pre-existing associations."))}
+ if(f.cliche){s-=28;n.push(N("−","It is frequently seen across fiction (especially fantasy and YA), so it can read as a default choice."))}
+ if(l&&l.cliche){s-=15;n.push(N("−","The surname is a frequent genre staple."))}
+ if(/(ara|ia|ael|iel)$/.test(f.w)&&!f.cliche&&f.len>=5){s-=6;n.push(N("•","The ending follows a very popular invented-name pattern."))}
+ if(!f.common&&!f.cliche&&f.len>=5&&f.len<=8){s+=8;n.push(N("+","It avoids the most familiar names and stays readable."))}
+ if(!n.length)n.push(N("+","Nothing here marks it as an overused choice."));
+ return{s:cl(s),n}}
+function chem(f,l){const n=[];let s=80;const a=f.w,b=l.w;
+ if(a[0]===b[0]){s-=6;n.push(N("•","Matching initials are memorable (alliteration) but read as a style choice."))}
+ if(a.slice(-1)===b[0]){s-=14;n.push(N("−","The first name ends with the same letter the surname starts with, so they run together when spoken."))}
+ else if(/[aeiouy]$/.test(a)&&/^[aeiouy]/.test(b)){s-=8;n.push(N("−","Vowel meets vowel at the join, which creates a slur."))}
+ if(a.slice(-3)===b.slice(-3)){s-=16;n.push(N("−","The names end alike and sound like a rhyme."))}else if(a.slice(-2)===b.slice(-2)){s-=8;n.push(N("−","Similar endings make the name feel sing-song."))}
+ const t=f.syl+l.syl;
+ if(f.syl===1&&l.syl===1){s-=4;n.push(N("•","Two single syllables sound clipped."))}
+ else if(f.syl>=3&&l.syl>=3){s-=6;n.push(N("−","Two long names make a mouthful."))}
+ else if((f.syl===2&&l.syl===1)||(f.syl===1&&l.syl===2)||(f.syl===2&&l.syl===2)){s+=8;n.push(N("+","The rhythm ("+f.syl+"+"+l.syl+") alternates well."))}
+ if(a.length+b.length>18){s-=8;n.push(N("−","The full name is long."))}
+ if(f.h>.55&&l.h>.55){s-=6;n.push(N("−","Both names are consonant-hard, producing a harsh pile-up."))}
+ if(Math.abs(f.h-l.h)>.15&&Math.abs(f.h-l.h)<.4){s+=3;n.push(N("+","A mix of harder and softer sounds balances the full name."))}
+ if(!n.some(x=>x.m==="−"))n.push(N("+","The two names sit together naturally."));
+ return{s:cl(s),n}}
+const G={
+fantasy:f=>{let s=70;const n=[];if(f.syl>=2&&f.syl<=4){s+=8;n.push(N("+","Two to four syllables suits invented or elevated naming."))}if(f.common){s-=20;n.push(N("−","A very ordinary name can break the spell of a secondary world."))}else{s+=6}if(f.len<4)s-=10;if(f.endV)s+=4;if(f.apos){s+=4;n.push(N("•","Apostrophes signal fantasy but are heavily used; use sparingly."))}return{s,n}},
+romance:f=>{let s=65;const n=[];if(f.h<.35){s+=14;n.push(N("+","Soft, flowing sounds suit the genre’s warmth."))}if(f.syl<=3&&f.syl>=2){s+=10}if(f.h>.55){s-=10;n.push(N("−","Very hard consonants may feel at odds with romantic tone."))}if(f.len>9)s-=10;if(f.apos)s-=12;return{s,n}},
+thriller:f=>{let s=65;const n=[];if(f.len>=4&&f.len<=6){s+=10;n.push(N("+","Short names move fast on the page."))}if(f.syl<=2)s+=10;if(f.h>.45){s+=12;n.push(N("+","Crisp consonants feel tense and direct."))}if(f.apos){s-=15;n.push(N("−","Apostrophes feel out of place in grounded suspense."))}if(f.syl>3)s-=10;return{s,n}},
+mystery:f=>{let s=68;const n=[];if(f.syl>=2&&f.syl<=3)s+=8;if(f.common){s+=4;n.push(N("+","Everyday names help a mystery feel plausible."))}if(f.apos){s-=12;n.push(N("−","Apostrophes distract from the puzzle."))}if(f.len>=5&&f.len<=8)s+=6;if(f.h>.3&&f.h<.55)s+=6;return{s,n}},
+scifi:f=>{let s=66;const n=[];if(f.sf){s+=10;n.push(N("+","Letters like k, x, z or q give a technical, forward-looking edge."))}if(f.syl<=3)s+=6;if(f.digit)s+=4;if(f.common){s-=6;n.push(N("•","A very familiar name needs a reason to survive into your setting."))}if(f.len<=7)s+=4;return{s,n}},
+horror:f=>{let s=64;const n=[];if(f.dark>=.4){s+=10;n.push(N("+","Dark, rounded vowels (o, u) tend to feel heavy."))}if(f.h>.4&&f.h<.6)s+=8;if(f.common){s+=8;n.push(N("+","Ordinary names make horror feel closer to home."))}if(f.apos)s-=8;return{s,n}},
+historical:f=>{let s=68;const n=[];if(f.apos){s-=25;n.push(N("−","Apostrophes read as fantasy, not period fiction."))}if(f.modern){s-=15;n.push(N("−","The spelling looks modern."))}if(f.digit)s-=40;if(f.sf&&/[xz]/.test(f.w)){s-=10}if(f.common){s+=14;n.push(N("+","Established, familiar names suit period fiction."))}if(f.syl<=3)s+=4;return{s,n}},
+contemporary:f=>{let s=70;const n=[];if(f.apos){s-=22;n.push(N("−","Apostrophes read as invented, not everyday."))}if(f.syl<=3)s+=6;if(f.len<=8)s+=4;if(f.common){s+=6;n.push(N("+","It is believable as a real person’s name."))}if(/(iel|ael|aen|ara)$/.test(f.w)){s-=10;n.push(N("−","The ending leans fantasy."))}return{s,n}}};
+const GN={fantasy:"Fantasy",romance:"Romance",thriller:"Thriller",mystery:"Mystery",scifi:"Sci-fi",horror:"Horror",historical:"Historical",contemporary:"Contemporary"};
+function chara(f,inp){const t=((inp.traits||"")+" "+(inp.notes||"")).toLowerCase(),role=(inp.role||"").toLowerCase();
+ let sc=0,hc=0;SOFTW.forEach(w=>{if(t.includes(w))sc++});HARDW.forEach(w=>{if(t.includes(w))hc++});
+ if(role==="antagonist")hc+=1;if(role==="love interest")sc+=1;
+ const n=[];if(!sc&&!hc){n.push(N("•","Add personality traits or role for a meaningful read. Without them this category stays near neutral."));return{s:68,n,low:true}}
+ const target=(hc-sc)/(hc+sc),tilt=Math.max(-1,Math.min(1,(f.h-.4)/.2)),d=Math.abs(target-tilt);
+ const tl=target>.3?"hard, forceful":target<-.3?"soft, gentle":"mixed",nl=tilt>.3?"crisp and hard":tilt<-.3?"soft and flowing":"balanced";
+ n.push(N("•","Your traits lean "+tl+"; the name’s sounds are "+nl+"."));
+ if(d<.5)n.push(N("+","The sound of the name echoes the character’s temperament."));
+ else n.push(N("−","The name and traits pull in different directions. That can be a deliberate contrast, but readers will notice it."));
+ return{s:cl(90-d*18),n}}
+function cult(f,l,inp){const n=[];let s=74;const st=inp.setting;
+ [f,l].filter(Boolean).forEach(x=>{if(x.apos&&(st==="contemporary"||st==="historical")){s-=12;n.push(N("−","An apostrophe in a real-world setting is unusual; make sure you can justify it."))}if(x.digit){s-=15;n.push(N("−","Digits in a name will look out of place outside near-future or sci-fi settings."))}});
+ if(st==="historical"&&f.modern){s-=14;n.push(N("−","The spelling looks modern for a historical setting."))}
+ if(st==="secondary")n.push(N("•","In an invented world, consistency across the whole cast matters most. Give each culture its own sound palette."));
+ if(inp.background)n.push(N("•","I can’t verify that “"+inp.background+"” fits this name. Research given-name and surname traditions for that place and era, and ideally ask someone from the culture."));
+ else n.push(N("•","No background given. This category only checks surface patterns and nothing more."));
+ return{s:cl(s),n}}
+function evaluate(inp){
+ const f=feat(inp.first),l=inp.last?feat(inp.last):null,cast=(inp.cast||"").split(",").map(x=>x.trim().split(/\s+/)[0]).filter(Boolean);
+ const p=pron(f),m=mem(f,cast),o=orig(f,l),c=chara(f,inp),cu=cult(f,l,inp);
+ const genres={};Object.keys(G).forEach(k=>{const r=G[k](f);genres[k]={s:cl(r.s+(p.s<60?-6:0)),n:r.n}});
+ const g=genres[inp.genre]||genres.contemporary;
+ const cats=[
+  {k:"B",label:"Memorability",w:18,...m},{k:"C",label:"Pronunciation",w:15,...p},
+  {k:"D",label:"Character compatibility",w:20,s:c.s,n:c.n,low:c.low},
+  {k:"E",label:"Genre compatibility",sub:GN[inp.genre],w:17,s:g.s,n:g.n.length?g.n:[N("•","Neutral fit for this genre: no strong signals either way.")]},
+  {k:"F",label:"Originality",w:12,...o},{k:"H",label:"Cultural and historical consistency",sub:"limited confidence",w:6,s:cu.s,n:cu.n,low:true}];
+ if(l){const r=chem(f,l);cats.splice(5,0,{k:"G",label:"First and last name chemistry",w:10,s:r.s,n:r.n})}
+ const tw=cats.reduce((a,x)=>a+x.w,0),total=cl(cats.reduce((a,x)=>a+x.s*x.w,0)/tw);
+ const by=[...cats].sort((a,b)=>b.s-a.s),verdict=total>=85?"Strong fit":total>=70?"Works well, with refinements":total>=55?"Workable but uneven":total>=40?"Worth rethinking":"Working against you";
+ const why="Weighted from "+cats.length+" categories. Strongest: "+by[0].label.toLowerCase()+" ("+by[0].s+"). "+(by[by.length-1].s<75?"Weakest: "+by[by.length-1].label.toLowerCase()+" ("+by[by.length-1].s+"). ":"Nothing falls far behind. ")+(c.low?"Character compatibility is near neutral because few traits were given.":"");
+ return{total,verdict,why,cats,genres,GN,suggest:suggest(inp,f,l,p,cats)}}
+function suggest(inp,f,l,p,cats){const out=[];
+ const sp=[];if(f.apos)sp.push([f.raw,f.raw.replace(/['’]/g,"")]);if(/ph/i.test(f.raw))sp.push([f.raw,f.raw.replace(/ph/gi,m=>m[0]==="P"?"F":"f")]);
+ if(sp.length)out.push({h:"Easier spellings to consider",t:sp.map(x=>x[0]+" → "+x[1]).join("; ")+". Only if the original spelling carries no special meaning for you."});
+ const ch=cats.find(x=>x.k==="G");
+ if(f&&(!l||(ch&&ch.s<80))){const first=f;const ranked=SURN.map(x=>({x,s:chem(first,feat(x)).s})).sort((a,b)=>b.s-a.s).slice(0,4).map(o=>o.x);
+  out.push({h:l?"Alternative surnames with better rhythm":"Surnames that pair well with “"+f.raw+"”",t:ranked.join(", ")+". Ranked by the same chemistry rules as above. These are general English-language surnames; ignore them if your setting calls for something else."})}
+ const soft=f.h<.4,alts=POOL.filter(x=>x.toLowerCase()!==f.w&&syl(x)===f.syl&&(soft?feat(x).h>.45:feat(x).h<.35)).slice(0,4);
+ if(alts.length)out.push({h:soft?"Names with a harder, more forceful impression":"Names with a softer, gentler impression",t:alts.join(", ")+". Same syllable count, different sound. These are sound-based picks only; check any you like for origin and meaning."});
+ if(f.common||f.cliche)out.push({h:"Making it more distinctive",t:"Keep the name but change its context (a nickname, a surname that carries the distinction), or search in the same sound family for a lesser-used name. Try saying it next to your cast list before you decide."});
+ if(!out.length)out.push({h:"No changes suggested",t:"Nothing in the analysis argues for changing this name. Read it aloud next to the rest of your cast before locking it in."});
+ return out}
+return{evaluate,feat}})();
+
+/* ============ CONTENT ============ */
+const TIPS=[
+["Naming by personality","Sound carries tendencies, not rules. Quick plosives (k, t, d) tend to feel sharp; liquids and nasals (l, m, n) tend to feel soft. Decide whether the name should echo the character or contrast with them, and do it on purpose. Avoid names that spell out the trait.","“Kit Dacre” sounds brisk and clipped. “Lorna Maren” sounds warm and slow. A ruthless character called Lorna creates tension a reader will feel.","Choose echo or contrast deliberately, and never name the trait literally."],
+["Naming by genre","Genre sets expectations before the first sentence. Fantasy allows invented sounds if they follow one internal logic. Contemporary fiction expects names real people carry. Historical fiction needs period spellings. Sci-fi names should show how culture has drifted from ours.","“Aldrith Vane” fits an invented realm. In a present-day office drama it signals the wrong book.","A name is the reader’s first genre cue. Check it matches what your book promises."],
+["Sound and psychology","Readers “hear” names while reading silently. Hard consonants feel faster and harsher, vowels and nasals feel slower and warmer, and rhythm sets energy. The tendency is real but flexible, so test, don’t assume.","Compare “Tex Brandt” (two beats, hard stops) with “Nolan Ames” (rounded, open).","Read every name aloud, then ask what it makes the voice do."],
+["First and last name combinations","The full name is spoken more than either half. Vary syllable counts, avoid the first name’s last letter matching the surname’s first, and avoid rhyme. A 2+1 or 1+2 rhythm usually sounds natural.","“Ellen Nelson” runs together. “Ellen Marsh” doesn’t.","Say the full name three times quickly. If it trips you, it will trip readers."],
+["Avoiding clichés","Overused names make characters feel generic before they act. Genre favourites cluster (shadowy surnames, soft-vowel fantasy heroines). Derive names from your character’s history and place, not from the top of a naming list.","If every elf in your draft sounds like “Elara” or “Lyra”, the names are doing the same job.","Search the name plus your genre. If the first page is novels, reconsider."],
+["Cultural accuracy","Real naming traditions have structure: name order, patronymics, family and given-name pairings, regional spelling. Research both halves of a full name from reliable sources, ideally from within the culture, and use a sensitivity reader for deep representation.","Pairing a given name from one tradition with a surname pattern from another needs a reason in the character’s history.","If you can’t explain why this name belongs to this person, research before publishing."],
+["Character naming mistakes","Frequent errors: names that look alike on the page, unpronounceable spellings, joke or pun names in serious books, too many apostrophes, renaming mid-draft and leaving traces, and names borrowed from famous characters by accident.","Draft one has Mara, Mina and Mira in the same scene. Readers will mix them up.","Audit your list for look-alikes, sound-alikes and accidental echoes."],
+["Naming an entire cast","Characters who share scenes need names that differ in first letter, length and ending. Give minor characters less memorable names so main ones stand out. Check the list for rhymes and repeated patterns.","Mara, Victor, Dae-ho and Isolde are easy to track. Mara, Marcus, Marta and Mina are not.","Lay all names out on one page. If two share an initial, ask why."],
+["Symbolism and meaning","A meaning works when a curious reader can discover it and a casual one doesn’t trip over it. Announced meaning feels like a pun. Only claim a meaning you have verified.","A villain named “Grimm Darkly” announces itself. A surname that quietly echoes a theme rewards a second read.","If readers can decode it in one second, it’s probably too obvious (unless you’re writing satire)."],
+["Reader perspective","Readers see a name hundreds of times, often skimming. They sound it out silently, may hear it in an audiobook and need to type it into a search box. Introduce unusual names with an anchor such as a nickname or someone saying it aloud.","A name like “Siobhán” can be learned in a scene where another character pronounces it.","Design for the tired reader on page 200, not just yourself."]];
+
+/* ============ UI ============ */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function route(){const ok=["home","evaluator","toolbox","about"];let p=(location.hash||"#home").slice(1);if(!ok.includes(p))p="home";
+ document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on",e.id===p));
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));window.scrollTo(0,0)}
+function catHTML(c){return `<div class="cat"><header><h3>${esc(c.label)}${c.sub?`<small>${esc(c.sub)}</small>`:""}</h3><span class="n">${c.s}</span></header><div class="bar"><i class="${c.s<60?"lo":""}" style="width:${c.s}%"></i></div><ul>${c.n.map(x=>`<li data-m="${x.m}">${esc(x.t)}</li>`).join("")}</ul></div>`}
+function report(r,inp){const name=esc(inp.first+(inp.last?" "+inp.last:""));
+ const meta=[inp.role,inp.age?"age "+inp.age:"",r.GN[inp.genre]].filter(Boolean).join(", ");
+ return `<div class="rep"><p class="cap">Evaluation for</p><h2>${name}</h2><p class="cap">${esc(meta)}</p>
+ <div class="score"><div class="big">${r.total}<sup>/100</sup></div><div><span class="tag">${esc(r.verdict)}</span><p style="max-width:30em;margin:.6em 0 0">${esc(r.why)}</p></div></div>
+ ${r.cats.map(catHTML).join("")}
+ <h3 style="margin-top:28px">How it reads in every genre</h3><div class="chips">${Object.keys(r.genres).map(k=>`<span class="${k===inp.genre?"sel":""}">${r.GN[k]} ${r.genres[k].s}</span>`).join("")}</div>
+ <p class="cap">Your chosen genre is filled in. Genre fit is judged on the first name.</p>
+ <div class="sug"><h3>Optional ideas</h3><p class="cap">Your name stays as it is. These are only starting points.</p>${r.suggest.map(x=>`<h4>${esc(x.h)}</h4><p>${esc(x.t)}</p>`).join("")}</div>
+ <div id="ai"></div>
+ <p class="note">Rule-based analysis, not AI. Scores reflect measurable sound and spelling patterns and genre conventions. Creative judgment is subjective and always yours.</p></div>`}
+async function addAI(inp,r){if(!CONFIG.aiEndpoint)return;const box=$("#ai");box.innerHTML='<p class="cap">Requesting AI commentary…</p>';
+ try{const res=await fetch(CONFIG.aiEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({character:inp,report:{total:r.total,verdict:r.verdict,cats:r.cats.map(c=>({label:c.label,s:c.s}))}})});
+ const d=await res.json();box.innerHTML=`<div class="sug"><h3>AI commentary</h3><p class="cap">Generated by a language model through your own server. Separate from the rule-based scores above.</p><p>${esc(d.commentary||"")}</p></div>`}
+ catch(e){box.innerHTML='<p class="note">AI commentary could not be loaded. Check CONFIG.aiEndpoint and your server.</p>'}}
+$("#f").addEventListener("submit",e=>{e.preventDefault();const inp=Object.fromEntries(new FormData(e.target).entries());Object.keys(inp).forEach(k=>inp[k]=String(inp[k]).trim());
+ if(!inp.first)return;const r=Engine.evaluate(inp);$("#out").innerHTML=report(r,inp);addAI(inp,r);
+ if(window.innerWidth<860)$("#out").scrollIntoView({behavior:"smooth"})});
+$("#tips").innerHTML=TIPS.map((t,i)=>`<details${i===0?" open":""}><summary><b>${i+1}.</b>${esc(t[0])}</summary><div class="tb"><div><h4>The idea</h4><p>${esc(t[1])}</p></div><div><h4>Example</h4><p>${esc(t[2])}</p></div><div><h4>Takeaway</h4><p>${esc(t[3])}</p></div></div></details>`).join("");
+(function(){const inp={first:"Mira",last:"Voss",genre:"thriller",setting:"contemporary",role:"Protagonist",traits:"sharp, guarded"},r=Engine.evaluate(inp);
+ $("#specimen").innerHTML=`<small>Specimen, scored live by the same engine as the evaluator</small><h3 style="margin:6px 0 2px;font-size:34px">Mira Voss</h3><div class="score" style="padding-bottom:12px"><div class="big" style="font-size:96px">${r.total}<sup>/100</sup></div><span class="tag">${esc(r.verdict)}</span></div>${r.cats.slice(0,4).map(c=>`<div class="cat" style="padding:10px 0"><header><span>${esc(c.label)}</span><b>${c.s}</b></header><div class="bar" style="margin:6px 0 0"><i style="width:${c.s}%"></i></div></div>`).join("")}<p class="cap" style="margin:12px 0 0">Thriller, protagonist, “sharp, guarded”.</p>`})();
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
